@@ -1,34 +1,32 @@
 import sys
 input = sys.stdin.readline
-N, R = map(int, input().split())
-adj_list = [[] for i in range(N+1)]
-for i in range(N-1):
+n, r = map(int, input().split())
+adj = [[] for i in range(n+1)]
+ 
+for i in range(n-1):
     u, v = map(int, input().split())
-    adj_list[u].append(v)
-    adj_list[v].append(u)
-
-subtree = [0]*(N+1)
-parent = [-1]*(N+1)
-
-stack = [R]
+    adj[u].append(v)
+    adj[v].append(u)
+ 
+parent = [0]*(n+1)
+sub = [1]*(n+1)
+stack = [r]
 order = []
-
-while stack :
-    node = stack.pop()
-    order.append(node)
-    for neighbor in adj_list[node] :
-        if neighbor != parent[node] :
-            parent[neighbor] = node
-            stack.append(neighbor)
-
-for node in reversed(order) :
-    subtree[node] = 1
-    for neighbor in adj_list[node] :
-        if neighbor != parent[node] :
-            parent[neighbor] = node
-            subtree[node] += subtree[neighbor]
-
-Q = int(input())
-for i in range(Q) :
+ 
+while stack:
+    u = stack.pop()
+    order.append(u)
+    for v in adj[u]:
+        if v != parent[u]:
+            parent[v] = u
+            stack.append(v)
+ 
+for u in reversed(order):
+    for v in adj[u]:
+        if v != parent[u]:
+            sub[u] += sub[v]
+ 
+q = int(input())
+for i in range(q):
     x = int(input())
-    print(subtree[x])
+    print(sub[x])
